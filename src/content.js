@@ -271,17 +271,23 @@
   async function init() {
     applyAttributes(); // defaults, before storage answers
 
-    settings = await loadSettings();
-    usedSeconds = (await loadUsage())[todayKey()] || 0;
+    try {
+      settings = await loadSettings();
+      usedSeconds = (await loadUsage())[todayKey()] || 0;
+    } catch (err) {
+      // Keep going with the defaults, so the page is still cleaned up and the popup still works
+      console.error("Unhooked: couldn't load settings", err);
+    }
     tick();
 
     api.storage.onChanged.addListener((changes, area) => {
-      if (area === "sync" && changes.settings) {
+      if (area !== "local") return;
+      if (changes.settings) {
         settings = { ...DEFAULTS, ...(changes.settings.newValue || {}) };
         lastHref = ""; // re-run redirects and scans with the new settings
         tick();
       }
-      if (area === "local" && changes.usage) {
+      if (changes.usage) {
         usedSeconds = (changes.usage.newValue || {})[todayKey()] || 0;
         updateBlocker();
       }

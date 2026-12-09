@@ -1,12 +1,12 @@
 (async () => {
-  const { api, GROUPS, DEFAULT_ALLOWLIST, todayKey, loadSettings, loadUsage } = globalThis.UL;
+  const { api, GROUPS, DEFAULT_ALLOWLIST, todayKey, loadSettings, saveSettings, loadUsage } = globalThis.UL;
   const $ = (id) => document.getElementById(id);
 
   let settings = await loadSettings();
 
   async function save(patch) {
     settings = { ...settings, ...patch };
-    await api.storage.sync.set({ settings });
+    await saveSettings(settings);
     render();
   }
 

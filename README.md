@@ -84,7 +84,7 @@ The Chrome Web Store isn't automated. Upload the zip from `npm run pack` by hand
 | `src/content.css` | The hiding rules, each gated on a `data-ul` token |
 | `popup/` | The toolbar popup |
 
-Settings live in `storage.sync`, so they follow your browser account. Daily usage lives in `storage.local`.
+Settings and daily usage live in `storage.local`, in this browser only. Versions up to 0.1.5 kept settings in `storage.sync`; they're copied over the first time a newer version loads.
 
 LinkedIn is a single-page app, so the content script polls for URL changes every 400 ms rather than relying on page loads.
 

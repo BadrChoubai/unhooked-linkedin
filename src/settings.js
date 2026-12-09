@@ -84,9 +84,24 @@
 
   const api = globalThis.browser ?? globalThis.chrome;
 
+  // Settings live in storage.local: it's faster than storage.sync in Firefox, so a switch in
+  // the popup shows on the page right away.
   async function loadSettings() {
-    const { settings } = await api.storage.sync.get("settings");
+    let { settings } = await api.storage.local.get("settings");
+    if (!settings) {
+      // Versions up to 0.1.5 kept settings in storage.sync: copy them over once.
+      try {
+        ({ settings } = await api.storage.sync.get("settings"));
+      } catch {
+        // storage.sync unavailable: start from the defaults
+      }
+      if (settings) await api.storage.local.set({ settings });
+    }
     return { ...DEFAULTS, ...(settings || {}) };
+  }
+
+  function saveSettings(settings) {
+    return api.storage.local.set({ settings });
   }
 
   async function loadUsage() {
@@ -96,6 +111,6 @@
 
   globalThis.UL = {
     api, GROUPS, DEFAULTS, BOOLEAN_KEYS, ALWAYS_ALLOWED, DEFAULT_ALLOWLIST,
-    todayKey, parseAllowlist, loadSettings, loadUsage,
+    todayKey, parseAllowlist, loadSettings, saveSettings, loadUsage,
   };
 })();
