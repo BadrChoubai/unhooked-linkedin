@@ -33,7 +33,7 @@ html[data-ul~="hideFeed"][data-ul-page="feed"] main::after {
   font: 600 14px/1.4 system-ui, sans-serif;
 }
 
-html[data-ul~="hidePromoted"] [data-ul-promoted],
+html[data-ul~="hidePromoted"] :is([data-ul-promoted], [data-ul-promoted-section]),
 html[data-ul~="hideSuggested"] [data-ul-suggested],
 html[data-ul~="hidePromotedJobs"] [data-ul-promoted-job] {
   display: none !important;

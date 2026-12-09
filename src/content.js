@@ -174,18 +174,46 @@
       const suggested = !promoted && SUGGESTED_RE.test(text);
       if (!promoted && !suggested) continue;
 
-      if (wantPosts) {
-        const post = outermost(n, POST_SEL);
-        if (post) {
-          post.setAttribute(promoted ? "data-ul-promoted" : "data-ul-suggested", "");
-          continue;
-        }
+      const post = wantPosts ? outermost(n, POST_SEL) : null;
+      if (post) {
+        post.setAttribute(promoted ? "data-ul-promoted" : "data-ul-suggested", "");
+        continue;
       }
-      if (wantJobs && promoted) {
-        const job = outermost(n, JOB_SEL);
-        if (job) job.setAttribute("data-ul-promoted-job", "");
+      if (!promoted) continue;
+
+      const job = outermost(n, JOB_SEL);
+      if (job) {
+        if (wantJobs) job.setAttribute("data-ul-promoted-job", "");
+        continue; // a promoted job card never hides the section it's listed in
+      }
+      if (settings.hidePromoted) {
+        const section = promotedSection(n);
+        if (section) section.setAttribute("data-ul-promoted-section", "");
       }
     }
+  }
+
+  // A promoted module that isn't a post or a job card, like "Explore companies that hire for
+  // your skills" on the Jobs home page. Finds the nearest ancestor of the label with a heading,
+  // then widens to the largest ancestor that still has only that one heading, since the label
+  // often sits in a small header next to the heading, apart from the module's content.
+  // Gives up rather than risk hiding too much: when the label is in a list item (likely a card
+  // in a list), or the area has several headings, links to job postings, a search field or a
+  // page title. Widens at most four levels.
+  function promotedSection(textNode) {
+    const label = textNode.parentElement;
+    if (!label || label.closest("li, article, [data-ul-promoted-section]")) return null;
+
+    const fits = (el) =>
+      el && el !== document.body && el.tagName !== "MAIN" &&
+      el.querySelectorAll("h2").length === 1 &&
+      !el.querySelector('a[href*="/jobs/view/"], input, textarea, form, h1');
+
+    let el = label.parentElement;
+    while (el && el !== document.body && el.tagName !== "MAIN" && !el.querySelector("h2")) el = el.parentElement;
+    if (!fits(el)) return null;
+    for (let i = 0; i < 4 && fits(el.parentElement); i++) el = el.parentElement;
+    return el;
   }
 
   let scanQueued = false;

@@ -14,7 +14,7 @@
       title: "Feed",
       items: [
         { key: "hideFeed", label: "Hide home feed", default: true },
-        { key: "hidePromoted", label: "Hide promoted / sponsored posts", default: true },
+        { key: "hidePromoted", label: "Hide promoted / sponsored posts", hint: "Also promoted sections, like \"Explore companies\" on Jobs", default: true },
         { key: "hideSuggested", label: "Hide \"Suggested\" posts", default: true },
         { key: "hideShareBox", label: "Hide \"Start a post\" box", default: false },
         { key: "hideSocialCounts", label: "Hide reaction & comment counts", default: false },
