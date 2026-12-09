@@ -57,6 +57,23 @@ h2 {
 
 body.disabled #options { opacity: 0.45; pointer-events: none; }
 
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+.reload {
+  padding: 3px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reload:hover { background: var(--accent); color: var(--bg); }
+
+.reload[hidden] { display: none; }
+
 .switch { display: flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
 
 .check {

@@ -8,10 +8,13 @@
 <body>
   <header>
     <h1>Unhooked</h1>
-    <label class="switch" title="Turn everything on or off">
-      <input type="checkbox" id="enabled">
-      <span>On</span>
-    </label>
+    <div class="header-actions">
+      <button type="button" id="reload" class="reload" title="Reload the page to apply every change" hidden>&#x21bb; Reload</button>
+      <label class="switch" title="Turn everything on or off">
+        <input type="checkbox" id="enabled">
+        <span>On</span>
+      </label>
+    </div>
   </header>
 
   <main id="options">

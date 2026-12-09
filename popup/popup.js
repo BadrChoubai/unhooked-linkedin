@@ -44,6 +44,17 @@
 
   $("enabled").addEventListener("change", (e) => save({ enabled: e.target.checked }));
 
+  // Reload button, shown when the current tab is LinkedIn (like uBlock Origin's), for changes
+  // that only take full effect on a fresh page load.
+  const [tab] = await api.tabs.query({ active: true, currentWindow: true }).catch(() => []);
+  if (tab?.url?.startsWith("https://www.linkedin.com/")) {
+    $("reload").hidden = false;
+    $("reload").addEventListener("click", async () => {
+      await api.tabs.reload(tab.id);
+      window.close();
+    });
+  }
+
   $("dailyLimitMinutes").addEventListener("change", (e) => {
     const n = Math.max(0, Math.min(1440, Math.round(Number(e.target.value) || 0)));
     save({ dailyLimitMinutes: n });
