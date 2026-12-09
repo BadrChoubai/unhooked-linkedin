@@ -71,7 +71,8 @@ html[data-ul~="hideLeftSidebar"][data-ul-page="feed"] .scaffold-layout__sidebar 
 
 html[data-ul~="hideProfileSidebar"][data-ul-page="profile"] :is(
   aside.scaffold-layout__aside,
-  .scaffold-layout__aside
+  .scaffold-layout__aside,
+  aside[aria-label="Aside"]
 ) {
   display: none !important;
 }
@@ -124,6 +125,15 @@ html[data-ul~="hidePremiumUpsells"] :is(
 /* Redesign: hide the whole upsell card, i.e. the innermost display:contents wrapper that holds
    a Premium link, not just the button. */
 html[data-ul~="hidePremiumUpsells"] [data-display-contents="true"]:has(a[href*="/premium/products"]):not(:has([data-display-contents="true"] a[href*="/premium/products"])) {
+  display: none !important;
+}
+
+/* Redesign: whole Premium cards, e.g. "Unlock hiring insights" on a job, and the profile's
+   "Suggested for you" card when all it suggests is Premium. */
+html[data-ul~="hidePremiumUpsells"] :is(
+  [componentkey^="JobDetails_Premium"],
+  [componentkey^="com.linkedin.sdui.profile.card"]:has(a[href*="/premium/products"])
+) {
   display: none !important;
 }
 

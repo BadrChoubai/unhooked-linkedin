@@ -144,6 +144,8 @@
     "[data-job-id]",
     // 2026 redesign: job cards are links to the search results with the job selected.
     'a[href*="currentJobId="]',
+    // ...and on a job's page, the list beside it holds link-less cards with this key.
+    '[componentkey^="job-card-component-ref"]',
   ].join(",");
 
   const PROMOTED_RE = /^(promoted|sponsored)(\s+by\s.+)?$/i;
