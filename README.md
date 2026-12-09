@@ -2,7 +2,16 @@
 
 A browser extension that strips the distracting parts out of LinkedIn and keeps it focused on job searching. It's inspired by [Unhook](https://unhook.app/) for YouTube.
 
-It's a Manifest V3 extension with no build step, and it works in Firefox (140+) and Chromium browsers.
+> **Beta.** I've only been using it on Firefox, so I have no idea how it works in other browsers. It's built to run in Chrome, Edge and Brave too, but I haven't tried it there.
+
+It's a Manifest V3 extension with no build step, for Firefox (140+) and Chromium browsers.
+
+## Install
+
+Download the latest release from the [Releases page](https://github.com/BadrChoubai/unhooked-linkedin/releases/latest).
+
+- **Firefox:** download the `.xpi` file. Then go to `about:addons` → gear icon → **Install Add-on From File…** and pick it. It's signed by Mozilla, so it stays installed.
+- **Chrome / Edge / Brave:** download the `-chrome.zip` file and unzip it. Then go to `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
 
 ## Features
 
