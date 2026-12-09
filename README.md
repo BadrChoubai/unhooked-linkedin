@@ -93,8 +93,11 @@ LinkedIn is a single-page app, so the content script polls for URL changes every
 Most hiding is CSS keyed on LinkedIn's class names and `data-*` attributes, which change from time to time. When something stops being hidden:
 
 1. Right-click it on LinkedIn and choose **Inspect**.
-2. Find a stable selector for it (an `id`, a `data-view-name`, or a meaningful class).
+2. Find a stable selector for it. Since LinkedIn's 2026 redesign most class names are scrambled (`makjr9 makke0`), so prefer link targets (`a[href*="currentJobId="]`), icon ids (`svg[id^="bell-"]`), `aria-label`s, `componentkey`s and `data-testid`s.
 3. Add it to the matching `:is(...)` list in `src/content.css` and reload the extension.
+4. Run `npm test`, and add a check for it to `test/run.js` with a trimmed page in `test/pages/`.
+
+To check the rules against a real page, save it from the browser console with `copy(document.documentElement.outerHTML)` into `fixtures/` (git ignores it, since it contains your personal data) and run `npm test -- fixtures/page.html`. It lists which headings and job cards end up hidden.
 
 Promoted and Suggested posts are found by their label text, then hidden via the nearest post container listed in `POST_SEL` in `src/content.js`. Job cards use `JOB_SEL`. The label matching is English-only for now.
 

@@ -4,3 +4,5 @@ node_modules/
 dist/
 # web-ext output (npm run pack / npm run sign)
 artifacts/
+# Real LinkedIn snapshots for npm test: they contain personal data
+fixtures/

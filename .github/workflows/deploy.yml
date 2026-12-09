@@ -24,6 +24,8 @@ jobs:
           node-version-file: .nvmrc
       - name: Syntax
         run: for f in src/*.js popup/*.js scripts/*.js; do node --check "$f"; done
+      - name: Tests
+        run: npm ci && npm test
       - name: Build and lint
         run: npm run lint
       - name: Upload the test build

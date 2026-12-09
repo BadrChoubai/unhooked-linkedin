@@ -8,9 +8,13 @@
     "build": "node scripts/build.js",
     "lint": "npm run build && npx --yes web-ext@10.8.0 lint --source-dir dist",
     "pack": "npm run build && npx --yes web-ext@10.8.0 build --source-dir dist --artifacts-dir artifacts --filename \"unhooked-linkedin-{version}-unsigned.zip\" --overwrite-dest",
-    "sign": "npm run build && npx --yes web-ext@10.8.0 sign --channel=unlisted --source-dir dist --artifacts-dir artifacts"
+    "sign": "npm run build && npx --yes web-ext@10.8.0 sign --channel=unlisted --source-dir dist --artifacts-dir artifacts",
+    "test": "node test/run.js"
   },
   "engines": {
     "node": ">=22.12"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
   }
 }
