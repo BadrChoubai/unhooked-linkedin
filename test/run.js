@@ -58,6 +58,24 @@ const CASES = [
       visible: ["#j2", "#prefs h2", "#match h2", "#recent h2", "a[aria-label=Jobs]"],
     },
   },
+  {
+    page: "test/pages/profile.html",
+    url: "https://www.linkedin.com/in/sam/",
+    settings: ALL_ON,
+    expect: {
+      hidden: ["#suggested h2", "#pymk", 'aside[aria-label="Aside"]'],
+      visible: ["#name", "#about h2", "#experience h2"],
+    },
+  },
+  {
+    page: "test/pages/job-view.html",
+    url: "https://www.linkedin.com/jobs/view/1/",
+    settings: ALL_ON,
+    expect: {
+      hidden: ["#c2", "#insights h2"],
+      visible: ["#c1", "#details > a", "#match p", "#people h2", "#about-job", "#company h2"],
+    },
+  },
 ];
 
 let failed = 0;
@@ -75,16 +93,27 @@ for (const c of CASES) {
   p.close();
 }
 
+// Saved pages don't keep their address, so guess it from the canonical link or
+// the SDUI screen id; content.js picks the page type from the path.
+const SCREEN_PATHS = { "profile.Profile": "/in/me/", "jobs.SemanticJobDetails": "/jobs/view/1/", "feed.": "/feed/" };
+function snapshotUrl(html) {
+  const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/);
+  if (canonical) return canonical[1];
+  const screen = html.match(/data-sdui-screen="com\.linkedin\.sdui\.flagshipnav\.([^"]+)"/)?.[1] || "";
+  const key = Object.keys(SCREEN_PATHS).find((k) => screen.startsWith(k));
+  return "https://www.linkedin.com" + (key ? SCREEN_PATHS[key] : "/jobs/");
+}
+
 // Real snapshots: report hidden headings and job cards so changes are easy to eyeball.
 for (const file of process.argv.slice(2)) {
   const html = fs.readFileSync(file, "utf8");
-  const url = (html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/) || [])[1] || "https://www.linkedin.com/jobs/";
+  const url = snapshotUrl(html);
   console.log(`\n${file} (as ${url})`);
   const p = await load(html, url, ALL_ON);
   for (const h of p.d.querySelectorAll("h1, h2, h3")) {
     console.log(`  ${p.isHidden(h) ? "hidden " : "visible"} ${h.textContent.trim().slice(0, 70)}`);
   }
-  const cards = [...p.d.querySelectorAll('a[href*="currentJobId="]')];
+  const cards = [...p.d.querySelectorAll('a[href*="currentJobId="], [componentkey^="job-card-component-ref"]')];
   console.log(`  job cards: ${cards.filter(p.isHidden).length} hidden of ${cards.length}`);
   p.close();
 }
