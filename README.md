@@ -2,7 +2,7 @@
 
 A browser extension that strips the distracting parts out of LinkedIn and keeps it focused on job searching. It's inspired by [Unhook](https://unhook.app/) for YouTube.
 
-It's a Manifest V3 extension with no build step, and it works in Firefox (121+) and Chromium browsers.
+It's a Manifest V3 extension with no build step, and it works in Firefox (140+) and Chromium browsers.
 
 ## Features
 
