@@ -78,15 +78,27 @@ html[data-ul~="hideProfileSidebar"][data-ul-page="profile"] :is(
 
 /* ---------- Top bar & UI ---------- */
 
-html[data-ul~="hideNavHome"] .global-nav__primary-item:has(a[href*="/feed/"]),
-html[data-ul~="hideNavNotifications"] .global-nav__primary-item:has(a[href*="/notifications/"]) {
+/* Old layout used .global-nav__primary-item. The 2026 redesign has hashed class names, so
+   match the nav item by its icon (house-*, bell-*), link or label instead. Home is a button. */
+html[data-ul~="hideNavHome"] :is(
+  .global-nav__primary-item:has(a[href*="/feed/"]),
+  header nav li:has(svg[id^="house-"]),
+  header nav li:has(> :is(a, button)[aria-label^="Home"])
+),
+html[data-ul~="hideNavNotifications"] :is(
+  .global-nav__primary-item:has(a[href*="/notifications/"]),
+  header nav li:has(svg[id^="bell-"]),
+  header nav li:has(> a[href*="/notifications/"])
+) {
   display: none !important;
 }
 
 html[data-ul~="hideNotificationBadges"] :is(
   .notification-badge,
   .artdeco-notification-badge,
-  .global-nav__primary-item .notification-badge--show
+  .global-nav__primary-item .notification-badge--show,
+  /* redesign: the red dot/count is the only span with data-color-scheme inside a nav item */
+  header nav :is(a, button) span[data-color-scheme]
 ) {
   display: none !important;
 }
@@ -106,6 +118,12 @@ html[data-ul~="hidePremiumUpsells"] :is(
   .premium-custom-cta,
   a[href*="/premium/products"]
 ) {
+  display: none !important;
+}
+
+/* Redesign: hide the whole upsell card, i.e. the innermost display:contents wrapper that holds
+   a Premium link, not just the button. */
+html[data-ul~="hidePremiumUpsells"] [data-display-contents="true"]:has(a[href*="/premium/products"]):not(:has([data-display-contents="true"] a[href*="/premium/products"])) {
   display: none !important;
 }
 

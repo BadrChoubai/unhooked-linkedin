@@ -142,6 +142,8 @@
     ".scaffold-layout__list-item",
     ".job-card-container",
     "[data-job-id]",
+    // 2026 redesign: job cards are links to the search results with the job selected.
+    'a[href*="currentJobId="]',
   ].join(",");
 
   const PROMOTED_RE = /^(promoted|sponsored)(\s+by\s.+)?$/i;
@@ -183,7 +185,10 @@
 
       const job = outermost(n, JOB_SEL);
       if (job) {
-        if (wantJobs) job.setAttribute("data-ul-promoted-job", "");
+        // In the redesign each card sits alone in a display:contents wrapper: hide that instead.
+        const wrap = job.parentElement;
+        const target = wrap?.matches('[data-display-contents="true"]') && wrap.childElementCount === 1 ? wrap : job;
+        if (wantJobs) target.setAttribute("data-ul-promoted-job", "");
         continue; // a promoted job card never hides the section it's listed in
       }
       if (settings.hidePromoted) {
@@ -207,7 +212,7 @@
     const fits = (el) =>
       el && el !== document.body && el.tagName !== "MAIN" &&
       el.querySelectorAll("h2").length === 1 &&
-      !el.querySelector('a[href*="/jobs/view/"], input, textarea, form, h1');
+      !el.querySelector('a[href*="/jobs/view/"], a[href*="currentJobId="], input, textarea, form, h1');
 
     let el = label.parentElement;
     while (el && el !== document.body && el.tagName !== "MAIN" && !el.querySelector("h2")) el = el.parentElement;
