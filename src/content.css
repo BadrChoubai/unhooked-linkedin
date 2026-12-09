@@ -1,0 +1,170 @@
+/*
+ * Hiding rules. Each rule is gated on a token in <html data-ul="...">, which
+ * content.js sets from your options; data-ul-page says which kind of page
+ * you're on.
+ *
+ * LinkedIn changes its markup often. When something stops being hidden,
+ * inspect it in the browser dev tools and add its selector to the matching
+ * :is(...) list below. An unknown selector inside :is() is ignored, so stale
+ * entries are harmless.
+ */
+
+/* ---------- Feed ---------- */
+
+html[data-ul~="hideFeed"][data-ul-page="feed"] :is(
+  .scaffold-finite-scroll,
+  [data-finite-scroll-hotkey-context="FEED"],
+  .feed-new-update-pill,
+  .feed-index-sort-border,
+  main .feed-shared-update-v2,
+  main [data-id^="urn:li:activity"],
+  main [data-urn^="urn:li:activity"],
+  main [data-view-name="feed-full-update"]
+) {
+  display: none !important;
+}
+
+html[data-ul~="hideFeed"][data-ul-page="feed"] main::after {
+  content: "Feed hidden by Unhooked";
+  display: block;
+  padding: 32px 16px;
+  text-align: center;
+  color: #666;
+  font: 600 14px/1.4 system-ui, sans-serif;
+}
+
+html[data-ul~="hidePromoted"] [data-ul-promoted],
+html[data-ul~="hideSuggested"] [data-ul-suggested],
+html[data-ul~="hidePromotedJobs"] [data-ul-promoted-job] {
+  display: none !important;
+}
+
+html[data-ul~="hideShareBox"] :is(
+  .share-box-feed-entry__wrapper,
+  .share-box-feed-entry__closed-share-box,
+  [data-view-name="share-box"]
+) {
+  display: none !important;
+}
+
+html[data-ul~="hideSocialCounts"] :is(
+  .social-details-social-counts,
+  .social-details-social-counts__reactions,
+  .social-details-social-counts__comments
+) {
+  display: none !important;
+}
+
+/* ---------- Sidebars ---------- */
+
+html[data-ul~="hideRightRail"][data-ul-page="feed"] :is(
+  aside.scaffold-layout__aside,
+  .scaffold-layout__aside
+),
+html[data-ul~="hideRightRail"] :is(#feed-news-module, .feed-follows-module) {
+  display: none !important;
+}
+
+html[data-ul~="hideLeftSidebar"][data-ul-page="feed"] .scaffold-layout__sidebar {
+  display: none !important;
+}
+
+html[data-ul~="hideProfileSidebar"][data-ul-page="profile"] :is(
+  aside.scaffold-layout__aside,
+  .scaffold-layout__aside
+) {
+  display: none !important;
+}
+
+/* ---------- Top bar & UI ---------- */
+
+html[data-ul~="hideNavHome"] .global-nav__primary-item:has(a[href*="/feed/"]),
+html[data-ul~="hideNavNotifications"] .global-nav__primary-item:has(a[href*="/notifications/"]) {
+  display: none !important;
+}
+
+html[data-ul~="hideNotificationBadges"] :is(
+  .notification-badge,
+  .artdeco-notification-badge,
+  .global-nav__primary-item .notification-badge--show
+) {
+  display: none !important;
+}
+
+html[data-ul~="hideMessagingOverlay"] :is(
+  #msg-overlay,
+  .msg-overlay-container,
+  .msg-overlay-list-bubble
+) {
+  display: none !important;
+}
+
+html[data-ul~="hidePremiumUpsells"] :is(
+  .premium-upsell-link,
+  [class*="premium-upsell"],
+  .global-nav__spotlight,
+  .premium-custom-cta,
+  a[href*="/premium/products"]
+) {
+  display: none !important;
+}
+
+/* ---------- Blocking overlay (focus mode and time limit) ---------- */
+
+html[data-ul-blocked] body {
+  visibility: hidden !important;
+  overflow: hidden !important;
+}
+
+#ul-blocker {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f4f2ee;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1d1d1d;
+  visibility: visible;
+}
+
+#ul-blocker .ul-card {
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  text-align: center;
+}
+
+#ul-blocker h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+#ul-blocker p {
+  margin: 0 0 20px;
+  color: #555;
+}
+
+#ul-blocker .ul-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+#ul-blocker .ul-actions a {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #0a66c2;
+  color: #0a66c2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#ul-blocker .ul-actions a:first-child {
+  background: #0a66c2;
+  color: #fff;
+}

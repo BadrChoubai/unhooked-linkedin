@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Unhooked for LinkedIn</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Unhooked</h1>
+    <label class="switch" title="Turn everything on or off">
+      <input type="checkbox" id="enabled">
+      <span>On</span>
+    </label>
+  </header>
+
+  <main id="options">
+    <section class="group" id="time">
+      <h2>Daily time limit</h2>
+      <div class="row">
+        <label for="dailyLimitMinutes">Minutes per day <small>(0 = no limit)</small></label>
+        <input type="number" id="dailyLimitMinutes" min="0" max="1440" step="5">
+      </div>
+      <p class="usage" id="usage"></p>
+    </section>
+
+    <!-- option groups are rendered here by popup.js -->
+    <div id="groups"></div>
+
+    <section class="group" id="allowlist-group">
+      <h2>Focus mode: allowed pages</h2>
+      <p class="hint">One path per line. A path also allows everything under it.</p>
+      <textarea id="focusAllowlist" rows="8" spellcheck="false"></textarea>
+      <button type="button" id="resetAllowlist" class="link">Reset to defaults</button>
+    </section>
+  </main>
+
+  <script src="../src/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "unhooked-linkedin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that hides LinkedIn distractions and keeps it focused on job searching",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "lint": "npm run build && npx --yes web-ext@10.8.0 lint --source-dir dist",
+    "pack": "npm run build && npx --yes web-ext@10.8.0 build --source-dir dist --artifacts-dir artifacts --filename \"unhooked-linkedin-{version}-unsigned.zip\" --overwrite-dest",
+    "sign": "npm run build && npx --yes web-ext@10.8.0 sign --channel=unlisted --source-dir dist --artifacts-dir artifacts"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

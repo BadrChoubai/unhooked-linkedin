@@ -1,0 +1,6 @@
+node_modules/
+.env
+# npm run build
+dist/
+# web-ext output (npm run pack / npm run sign)
+artifacts/
