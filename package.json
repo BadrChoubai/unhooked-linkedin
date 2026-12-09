@@ -1,6 +1,6 @@
 {
   "name": "unhooked-linkedin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Browser extension that hides LinkedIn distractions and keeps it focused on job searching",
   "type": "module",
