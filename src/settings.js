@@ -52,6 +52,7 @@
     "/mynetwork/invitation-manager",
     "/my-items",
     "/me/",
+    "/learning",
   ].join("\n");
 
   // Never blocked, so you can't lock yourself out of login or settings.

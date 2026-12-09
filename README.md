@@ -11,7 +11,7 @@ Everything is toggled from the toolbar popup. A master switch turns it all off.
 **Job search focus**
 - Redirect the Home feed (`/feed/`) to Jobs. On by default.
 - Redirect My Network to Invitations, which skips "People you may know".
-- Focus mode: block every page except an editable allowlist of job-search paths (Jobs, job/people/company search, Messaging, profiles, company pages, invitations, My Items). Login and settings pages are never blocked.
+- Focus mode: block every page except an editable allowlist of job-search paths (Jobs, job/people/company search, Messaging, profiles, company pages, invitations, My Items, LinkedIn Learning). Login and settings pages are never blocked.
 - Hide promoted job listings.
 
 **Feed**: hide the home feed, promoted/sponsored posts, "Suggested" posts, the "Start a post" box, and reaction/comment counts.
