@@ -19,9 +19,18 @@
 
 * { box-sizing: border-box; }
 
+/* The options are taller than the popup, so it gets a vertical scrollbar. Reserving its space
+   up front makes the browser size the popup to fit it, instead of the scrollbar squeezing the
+   content and causing side-to-side scrolling. */
+html {
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+}
+
 body {
-  width: 340px;
+  width: 360px;
   margin: 0;
+  overflow-wrap: anywhere;
   background: var(--bg);
   color: var(--fg);
   font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
